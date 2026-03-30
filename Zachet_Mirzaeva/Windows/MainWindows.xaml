@@ -1,0 +1,174 @@
+﻿<Window x:Class="Zachet_Mirzaeva.Windows.MainWindows"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Zachet_Mirzaeva.Windows"
+        mc:Ignorable="d"
+                 Title="Главное окно"
+        Width="1920"
+        Height="1080"
+        WindowState="Maximized"  WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+
+    <Grid>
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#FFF6D365" Offset="0"/>
+                <GradientStop Color="#FFFDA085" Offset="0.5"/>
+                <GradientStop Color="#FFF76B8A" Offset="1"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <Ellipse Width="400" Height="400" Fill="#40FFFFFF"
+                 HorizontalAlignment="Left" VerticalAlignment="Top"
+                 Margin="-100,-100,0,0"/>
+
+        <Ellipse Width="500" Height="500" Fill="#30FF6B6B"
+                 HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                 Margin="0,0,-150,-150"/>
+
+        <Grid Margin="60">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="80"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Border Background="#30FFFFFF"
+                    CornerRadius="20"
+                    Padding="20"
+                    Grid.Row="0">
+                <DockPanel>
+
+                    <TextBlock Text="🎉 Party Planner"
+                               FontSize="26"
+                               FontWeight="Bold"
+                               Foreground="White"
+                               DockPanel.Dock="Left"/>
+
+                    <StackPanel Orientation="Horizontal"
+                                HorizontalAlignment="Center">
+
+                        <Button Content="Главная"
+                                Margin="0,0,50,0"
+                                Style="{StaticResource NavButton}"/>
+
+                        <Button Content="События"
+                                Margin="0,0,50,0" x:Name="Events" Click="Events_Click"
+                                Style="{StaticResource NavButton}"/>
+
+                        <Button Content="Профиль"
+                                Margin="0,0,50,0"
+                                Style="{StaticResource NavButton}"/>
+
+                        <Button Content="Выход"
+                                Style="{StaticResource DangerButton}"/>
+                    </StackPanel>
+
+                </DockPanel>
+            </Border>
+
+            <Grid Grid.Row="1" Margin="0,40,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="1*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel>
+
+                    <Border Height="200"
+                            CornerRadius="30"
+                            Background="#40FFFFFF"
+                            Padding="30"
+                            Margin="0,0,0,20">
+
+                        <StackPanel>
+                            <TextBlock Text="✨ Добро пожаловать!"
+                                       FontSize="28"
+                                       FontWeight="Bold"
+                                       Foreground="White"/>
+
+                            <TextBlock Text="Создавай незабываемые праздники легко"
+                                       Margin="0,10,0,20"
+                                       Foreground="#F0F0F0"/>
+
+                            <Button Content="Создать событие"
+                                    Width="200" Style="{StaticResource PrimaryButton}"
+                                    Height="45"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Карточки -->
+                    <UniformGrid Columns="2">
+
+                        <!-- Карточка -->
+                        <Border CornerRadius="25"
+                                Background="#30FFFFFF"
+                                Margin="10"
+                                Padding="20">
+
+                            <StackPanel>
+                                <TextBlock Text="📅 Мои события"
+                                           FontSize="18"
+                                           FontWeight="Bold"
+                                           Foreground="White"/>
+
+                                <TextBlock Text="Все запланированные праздники"
+                                           Margin="0,10"
+                                           Foreground="#EEEEEE"/>
+
+                                <Button Height="30" Style="{StaticResource PrimaryButton}" Content="Открыть"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Карточка -->
+                        <Border CornerRadius="25"
+                                Background="#30FFFFFF"
+                                Margin="10"
+                                Padding="20">
+
+                            <StackPanel>
+                                <TextBlock Text="🎨 Идеи"
+                                           FontSize="18"
+                                           FontWeight="Bold"
+                                           Foreground="White"/>
+
+                                <TextBlock Text="Лучшие идеи для праздников"
+                                           Margin="0,10"
+                                           Foreground="#EEEEEE"/>
+
+                                <Button Height="30" Style="{StaticResource PrimaryButton}" Content="Смотреть"/>
+                            </StackPanel>
+                        </Border>
+
+                    </UniformGrid>
+                </StackPanel>
+
+                <!-- ПРАВАЯ ПАНЕЛЬ -->
+                <Border Grid.Column="1"
+                        CornerRadius="30"
+                        Background="#40FFFFFF"
+                        Padding="25"
+                        Margin="20,0,0,0">
+
+                    <StackPanel>
+                        <TextBlock Text="🔥 Ближайшее событие"
+                                   FontSize="20"
+                                   FontWeight="Bold"
+                                   Foreground="White"/>
+
+                        <TextBlock Text="День рождения Анны"
+                                   Margin="0,15,0,5"
+                                   Foreground="#EEEEEE"/>
+
+                        <TextBlock Text="25 декабря"
+                                   Foreground="#DDDDDD"/>
+
+                        <Button Height="30" Style="{StaticResource PrimaryButton}" Content="Подробнее"
+                                Margin="0,20,0,0"/>
+                    </StackPanel>
+                </Border>
+
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>
